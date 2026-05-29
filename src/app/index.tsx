@@ -113,12 +113,11 @@ export default function HomeScreen() {
 
       try {
         const storedNum = await AsyncStorage.getItem(INVOICE_NUMBER_KEY);
-        const current = storedNum ? parseInt(storedNum, 10) : 0;
-        const next = current + 1;
-        await AsyncStorage.setItem(INVOICE_NUMBER_KEY, String(next));
+        const last = storedNum ? parseInt(storedNum, 10) : 2;
+        const next = last + 1;
         setInvoiceNumber(String(next));
       } catch {
-        setInvoiceNumber("1");
+        setInvoiceNumber("3");
       }
 
       const today = new Date();
@@ -243,6 +242,14 @@ export default function HomeScreen() {
     return parts[parts.length - 1] || "Kunde";
   };
 
+  const persistInvoiceNumber = async () => {
+    try {
+      await AsyncStorage.setItem(INVOICE_NUMBER_KEY, invoiceNumber);
+    } catch {
+      // ignore
+    }
+  };
+
   const generateInvoiceHtml = () => {
     const numericPrice = parseFloat(itemUnitPrice.replace(",", ".")) || 0;
     const formattedPrice = numericPrice.toFixed(2).replace(".", ",");
@@ -303,7 +310,7 @@ export default function HomeScreen() {
             existingFile.delete();
           }
           tempFile.copy(targetDir);
-
+          await persistInvoiceNumber();
           Alert.alert("Gespeichert", `PDF gespeichert als: ${fileName}`);
         }
       } else {
@@ -312,6 +319,7 @@ export default function HomeScreen() {
           dialogTitle: fileName,
           UTI: "com.adobe.pdf",
         });
+        await persistInvoiceNumber();
       }
     } catch (error: any) {
       Alert.alert("Fehler", error.message);
@@ -340,6 +348,7 @@ export default function HomeScreen() {
         mimeType: "application/pdf",
         dialogTitle: fileName,
       });
+      await persistInvoiceNumber();
     } catch (error: any) {
       Alert.alert("Fehler", error.message);
     } finally {
