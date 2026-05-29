@@ -2,206 +2,201 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <title>Reitunterricht Rechnung</title>
+  <title>Rechnung</title>
   <style>
-    @page { size: A4; margin: 2cm; }
-
+    @page { size: A4; margin: 2.5cm 2cm 2.5cm 2cm; }
     body {
-      font-family: "Arial", sans-serif;
-      margin: 0; padding: 0;
-      font-size: 12pt;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 18cm;
-      margin: auto;
-    }
-
-    h1 {
-      text-align: center;
-      font-size: 16pt;
-      font-weight: normal;
-      margin-bottom: 48px;
-    }
-
-    /* Two-column row: address left, invoice info right */
-    .top-row {
-      display: table;
-      width: 100%;
-      margin-bottom: 48px;
-    }
-
-    .address-col {
-      display: table-cell;
-      vertical-align: top;
-      line-height: 1.8;
-    }
-
-    .info-col {
-      display: table-cell;
-      vertical-align: bottom; /* aligns to bottom of address block */
-      text-align: right;
-      line-height: 1.8;
-      white-space: nowrap;
-      padding-left: 24px;
-    }
-
-    .info-col table {
-      border: none;
+      font-family: "Arial", "Helvetica", sans-serif;
+      font-size: 11pt;
+      line-height: 1.4;
+      color: #000000;
       margin: 0;
-      margin-left: auto;
+      padding: 0;
     }
-
-    .info-col td {
-      border: none;
-      padding: 1px 0 1px 12px;
-      text-align: left;
+    .header-title {
+      font-size: 11pt;
+      font-weight: bold;
+      margin-bottom: 40px;
     }
-
-    .info-col td:first-child {
-      text-align: right;
+    .meta-container {
+      width: 100%;
+      margin-bottom: 50px;
     }
-
-    .section-title {
-      font-size: 12pt;
-      font-weight: normal;
-      margin-bottom: 8px;
-    }
-
-    table.items {
+    .meta-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 0;
     }
-
-    table.items th {
-      border-top: 1px solid #999;
-      border-bottom: 1px solid #999;
-      border-left: none;
-      border-right: none;
-      padding: 6px 8px;
-      text-align: left;
-      font-style: italic;
-      font-weight: bold;
-      background: none;
+    .meta-table td {
+      padding: 0;
+      vertical-align: top;
     }
-
-    table.items td {
-      border-top: none;
-      border-bottom: 1px solid #ccc;
-      border-left: 1px solid #ccc;
-      border-right: 1px solid #ccc;
-      padding: 6px 8px;
-      font-style: italic;
-    }
-
-    table.items td:first-child { border-left: none; }
-    table.items td:last-child { border-right: none; text-align: right; }
-    table.items th:last-child { text-align: right; }
-    table.items th:nth-child(4),
-    table.items td:nth-child(4) { text-align: right; }
-
-    .total-row {
-      display: table;
-      width: 100%;
-      margin-top: 16px;
-      border-top: 1px solid #999;
-      padding-top: 6px;
-    }
-
-    .total-label {
-      display: table-cell;
-      text-align: center;
-      font-style: italic;
-      font-weight: bold;
+    .address-side {
       width: 60%;
+      line-height: 1.4;
     }
-
-    .total-amount {
-      display: table-cell;
+    .info-side {
+      width: 40%;
       text-align: right;
+    }
+    .info-block {
+      display: inline-block;
+      text-align: left;
+    }
+    .info-block table {
+      border-collapse: collapse;
+    }
+    .info-block td {
+      padding: 2px 0;
+    }
+    .info-label {
+      padding-right: 15px;
+    }
+    .document-title {
+      font-size: 14pt;
+      font-weight: bold;
+      margin-bottom: 20px;
+      margin-top: 20px;
+    }
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 15px;
+    }
+    .items-table th {
+      border-top: 1pt solid #000000;
+      border-bottom: 1pt solid #000000;
+      padding: 6px 4px;
+      text-align: left;
       font-weight: bold;
     }
-
-    .note {
-      margin-top: 48px;
-      line-height: 1.8;
+    .items-table td {
+      padding: 8px 4px;
     }
-
-    .note p { margin: 0 0 4px 0; }
-
-    .signature {
-      margin-top: 64px;
-      line-height: 1.8;
+    .text-right {
+      text-align: right;
+    }
+    .sum-container {
+      width: 100%;
+      border-top: 1pt solid #000000;
+      padding-top: 6px;
+      margin-bottom: 40px;
+    }
+    .legal-text {
+      margin-bottom: 15px;
+    }
+    .payment-terms {
+      margin-bottom: 10px;
+    }
+    .bank-details-table {
+      border-collapse: collapse;
+      margin-bottom: 45px;
+    }
+    .bank-details-table td {
+      padding: 2px 0;
+    }
+    .bank-label {
+      width: 130px;
+    }
+    .signature-block {
+      line-height: 1.5;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Reitunterricht - Theresa Singer</h1>
 
-    <div class="top-row">
-      <div class="address-col">
-        <p style="margin:0; line-height:1.8">
+  <div class="header-title">Reitunterricht - Theresa Singer</div>
+
+  <div class="meta-container">
+    <table class="meta-table">
+      <tr>
+        <td class="address-side">
           Frau<br>
           {{customerName}}<br>
+          {{stableLabel}}<br>
           {{customerAddress}}<br>
           {{customerPostalCodeCity}}
-        </p>
-      </div>
-      <div class="info-col">
-        <table>
-          <tr>
-            <td>Rechnungsnummer:</td>
-            <td>{{invoiceNumber}}</td>
-          </tr>
-          <tr>
-            <td>Rechnungsdatum:</td>
-            <td>{{invoiceDate}}</td>
-          </tr>
-        </table>
-      </div>
-    </div>
-
-    <p class="section-title">Rechnung</p>
-
-    <table class="items">
-      <thead>
-        <tr>
-          <th>Bezeichnung</th>
-          <th>Menge</th>
-          <th>Einheit</th>
-          <th>Einzelpreis</th>
-          <th>Gesamtpreis</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Reitunterricht</td>
-          <td>1</td>
-          <td>30 Minuten</td>
-          <td style="text-align:right">{{itemUnitPrice}} €</td>
-          <td>{{itemTotalPrice}} €</td>
-        </tr>
-      </tbody>
+        </td>
+        <td class="info-side">
+          <div class="info-block">
+            <table>
+              <tr>
+                <td class="info-label">Rechnungsnummer:</td>
+                <td>{{invoiceNumber}}</td>
+              </tr>
+              <tr>
+                <td class="info-label">Rechnungsdatum:</td>
+                <td>{{invoiceDate}}</td>
+              </tr>
+            </table>
+          </div>
+        </td>
+      </tr>
     </table>
-
-    <div class="total-row">
-      <span class="total-label">Summe</span>
-      <span class="total-amount">{{itemTotalPrice}} €</span>
-    </div>
-
-    <div class="note">
-      <p>Zahlbar innerhalb von 30 Tagen auf KontoNr.</p>
-      <p>Umsatzsteuerfrei aufgrund der Kleinunternehmerregelung gem. § 6 Abs 1 Z 27 UstG.</p>
-    </div>
-
-    <div class="signature">
-      <p>Mit freundlichen Grüßen</p>
-      <br>
-      <p>Theresa Singer</p>
-    </div>
   </div>
+
+  <div class="document-title">Rechnung</div>
+
+  <table class="items-table">
+    <thead>
+      <tr>
+        <th>Bezeichnung</th>
+        <th class="text-right">Menge</th>
+        <th>Einheit</th>
+        <th class="text-right">Einzelpreis</th>
+        <th class="text-right">Gesamtpreis</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Reitunterricht</td>
+        <td class="text-right">1</td>
+        <td>30 Minuten</td>
+        <td class="text-right">{{itemUnitPrice}} €</td>
+        <td class="text-right">{{itemTotalPrice}} €</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sum-container">
+    <table style="width: 100%; border-collapse: collapse;">
+      <tr>
+        <td style="font-weight: bold;">Summe</td>
+        <td class="text-right" style="font-weight: bold;">{{itemTotalPrice}} €</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="legal-text">
+    Umsatzsteuerfrei aufgrund der Kleinunternehmerregelung gem. § 6 Abs 1 Z 27 UstG.
+  </div>
+
+  <div class="payment-terms">
+    Zahlungsbedingungen: Zahlung innerhalb von 7 Tagen ab Rechnungsdatum auf folgendes Konto:
+  </div>
+
+  <table class="bank-details-table">
+    <tr>
+      <td class="bank-label">IBAN:</td>
+      <td>{{iban}}</td>
+    </tr>
+    <tr>
+      <td class="bank-label">BIC:</td>
+      <td>{{bic}}</td>
+    </tr>
+    <tr>
+      <td class="bank-label">Kontoinhaber:</td>
+      <td>{{accountHolder}}</td>
+    </tr>
+    <tr>
+      <td class="bank-label">Verwendungszweck:</td>
+      <td>{{verwendungszweck}}</td>
+    </tr>
+  </table>
+
+  <div class="signature-block">
+    Mit freundlichen Grüßen<br><br>
+    Theresa Singer
+  </div>
+
 </body>
 </html>

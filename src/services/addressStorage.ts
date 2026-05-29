@@ -1,11 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { ADDRESSES } from '../constants/addresses';
-
-export interface Address {
-  label: string;
-  customerAddress: string;
-  customerPostalCodeCity: string;
-}
+import { ADDRESSES, Address } from '../constants/addresses';
 
 const KEY = 'saved_addresses';
 

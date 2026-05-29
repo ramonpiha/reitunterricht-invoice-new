@@ -1,25 +1,38 @@
-// Hardcoded address book — add/remove entries here as needed.
-// Only address fields are stored here; the customer name is entered manually in the app.
 export type Address = {
-  label: string;              // Display label in the dropdown (can be anything)
-  customerAddress: string;    // Street + house number
-  customerPostalCodeCity: string; // Postal code + city
+  label: string;          // Display label in the dropdown (can be anything)
+  address: string;        // Street + house number
+  postalCodeCity: string; // Postal code + city
 };
 
 export const ADDRESSES: Address[] = [
   {
-    label: 'Michelfeld-Arena, Kematen',
-    customerAddress: 'Michelfeld-Arena',
-    customerPostalCodeCity: '6175 Kematen in Tirol',
+    label: 'Giasnhof',
+    address: 'Schießstand 19',
+    postalCodeCity: '6401 Inzing',
   },
   {
-    label: 'Hauptstraße 12, Wien',
-    customerAddress: 'Hauptstraße 12',
-    customerPostalCodeCity: '1010 Wien',
+    label: 'Michelfeldarena',
+    address: 'Michelfeld 8b',
+    postalCodeCity: '6176 Afling',
   },
   {
-    label: 'Bahnhofgasse 5, Linz',
-    customerAddress: 'Bahnhofgasse 5',
-    customerPostalCodeCity: '4020 Linz',
+    label: 'Pferdesportzentrum Aldrans',
+    address: 'Pferdesportzentrum 1',
+    postalCodeCity: '6071 Aldrans',
+  },
+  {
+    label: 'Reiterhof zum Penz',
+    address: 'Unterperfuss',
+    postalCodeCity: '6178 Unterperfuss',
+  },
+  {
+    label: 'Toschhof',
+    address: 'Unterperfuss',
+    postalCodeCity: '6178 Unterperfuss',
+  },
+  {
+    label: 'Reitstall Ostermann',
+    address: 'Unterperfuss',
+    postalCodeCity: '6178 Unterperfuss',
   },
 ];
